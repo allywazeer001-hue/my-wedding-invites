@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary:       #6366f1;
+  --primary-dark:  #4f46e5;
+  --primary-light: #eef2ff;
+  --surface:       #ffffff;
+  --bg:            #f8fafc;
+  --border:        #f1f5f9;
+  --border-md:     #e2e8f0;
+  --text-1:        #0f172a;
+  --text-2:        #475569;
+  --text-3:        #94a3b8;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text-1);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── html5-qrcode overrides ─────────────────────────────────────────────── */
+#qr-reader {
+  border: none !important;
+  padding: 0 !important;
+  width: 100% !important;
+}
+#qr-reader__scan_region img { display: none !important; }
+#qr-reader video { border-radius: 12px !important; }
+#qr-reader__dashboard { padding: 8px 0 0 !important; }
+#qr-reader__dashboard_section_csr button {
+  background: var(--primary) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 8px 16px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  cursor: pointer;
+}
+#qr-reader__dashboard_section_swaplink {
+  color: var(--primary) !important;
+  font-size: 12px !important;
+}
+#qr-reader__status_span { color: var(--text-2) !important; font-size: 12px !important; }
+#qr-reader select {
+  border: 1px solid var(--border-md) !important;
+  border-radius: 8px !important;
+  padding: 4px 8px !important;
+  font-size: 12px !important;
+  background: white !important;
+}
+
+/* ── Scan result animations ─────────────────────────────────────────────── */
+@keyframes scan-bg-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scan-card-in {
+  from { opacity: 0; transform: scale(0.85) translateY(20px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0);    }
+}
+@keyframes circle-draw {
+  from { stroke-dashoffset: 300; }
+  to   { stroke-dashoffset: 0;   }
+}
+@keyframes check-draw {
+  0%   { stroke-dashoffset: 80; opacity: 0; }
+  20%  { opacity: 1; }
+  100% { stroke-dashoffset: 0;  opacity: 1; }
+}
+@keyframes x-draw-1 {
+  0%   { stroke-dashoffset: 30; opacity: 0; }
+  20%  { opacity: 1; }
+  100% { stroke-dashoffset: 0;  opacity: 1; }
+}
+@keyframes x-draw-2 {
+  0%, 40% { stroke-dashoffset: 30; opacity: 0; }
+  60%     { opacity: 1; }
+  100%    { stroke-dashoffset: 0;  opacity: 1; }
+}
+@keyframes pulse-ring {
+  0%   { transform: scale(1);    opacity: 0.6; }
+  100% { transform: scale(1.5);  opacity: 0;   }
+}
+@keyframes count-pop {
+  0%   { transform: scale(0.5); opacity: 0; }
+  70%  { transform: scale(1.1); }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+.scan-bg-in   { animation: scan-bg-in   0.25s ease-out forwards; }
+.scan-card-in { animation: scan-card-in 0.3s  cubic-bezier(0.34,1.56,0.64,1) forwards; }
+.circle-draw  { animation: circle-draw  0.6s  ease-out 0.05s both; stroke-dasharray: 300; }
+.check-draw   { animation: check-draw   0.5s  ease-out 0.4s  both; stroke-dasharray: 80;  }
+.x-draw-1     { animation: x-draw-1     0.4s  ease-out 0.3s  both; stroke-dasharray: 30;  }
+.x-draw-2     { animation: x-draw-2     0.4s  ease-out 0.3s  both; stroke-dasharray: 30;  }
+.pulse-ring   { animation: pulse-ring   1s    ease-out 0.5s  both; }
+.count-pop    { animation: count-pop    0.4s  cubic-bezier(0.34,1.56,0.64,1) 0.7s both; }
